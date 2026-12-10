@@ -22,7 +22,7 @@ RUN CGO_ENABLED=0 \
   -ldflags="-s -w -X main.version=${VERSION:-dev}" \
   -o /app/bin/fleet-agent ./cmd/fleet-agent
 
-FROM alpine:3.20
+FROM alpine:3.25
 RUN addgroup -S fleet && adduser -S -G fleet fleet
 COPY --from=builder /app/bin/fleet-agent /usr/local/bin/fleet-agent
 COPY cmd/fleet-agent/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
