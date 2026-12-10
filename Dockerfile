@@ -33,7 +33,7 @@ RUN CGO_ENABLED=0 \
     -o /app/bin/pocketkafka ./cmd/server
 
 # Stage 2: minimal runtime image
-FROM alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 WORKDIR /app
 # No extra probing tools in the runtime image: the healthcheck below uses the
